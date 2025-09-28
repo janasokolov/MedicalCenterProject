@@ -1,0 +1,135 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8"/>-->
+<!--    <title>Doctor – Appointments</title>-->
+<!--    <link rel="stylesheet" href="/css/bootstrap.min.css"/>-->
+<!--    <link rel="stylesheet" href="/css/styles.css"/>-->
+<!--</head>-->
+<!--<body class="auth-bg">-->
+<!--<th:block th:include="fragments/navigation"/>-->
+
+<!--<main class="container page">-->
+<!--    <div class="card info-card">-->
+<!--        <div class="card-header d-flex justify-content-between align-items-center">-->
+<!--            <h5 class="mb-0">Appointments (my patients)</h5>-->
+<!--            <span class="small text-secondary" th:text="${#dates.format(#dates.createNow(),'yyyy-MM-dd')}">today</span>-->
+<!--        </div>-->
+
+<!--        <div class="card-body p-0">-->
+<!--            <table class="table table-hover mb-0 align-middle">-->
+<!--                <thead>-->
+<!--                <tr>-->
+<!--                    <th>Date/Time</th>-->
+<!--                    <th>Patient</th>-->
+<!--                    <th>Status</th>-->
+<!--                    <th class="text-end">Actions</th>-->
+<!--                </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                <tr th:each="a : ${items}">-->
+<!--                    <td th:text="${a.startAt}">2025-08-28T10:00</td>-->
+<!--                    <td th:text="${a.patientName}">Patient Name</td>-->
+<!--                    <td>-->
+<!--                        <span class="badge bg-secondary" th:text="${a.status}">SCHEDULED</span>-->
+<!--                    </td>-->
+<!--                    <td class="text-end">-->
+<!--                        <form th:if="${a.status == T(com.example.medicalcenterproject.domain.enums.AppointmentStatus).SCHEDULED}"-->
+<!--                              th:action="@{'/appointments/' + ${a.id} + '/done'}" method="post" class="d-inline">-->
+<!--                            <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>-->
+<!--                            <button class="btn btn-sm btn-success" type="submit">Mark as done</button>-->
+<!--                        </form>-->
+<!--                    </td>-->
+<!--                </tr>-->
+
+<!--                &lt;!&ndash; Empty state &ndash;&gt;-->
+<!--                <tr th:if="${#lists.isEmpty(items)}">-->
+<!--                    <td colspan="4" class="text-center text-muted py-5">-->
+<!--                        No scheduled appointments for now.-->
+<!--                    </td>-->
+<!--                </tr>-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--        </div>-->
+
+<!--        <div class="p-3">-->
+<!--            <a class="link-secondary" th:href="@{/users/profile}">Back to profile</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</main>-->
+
+<!--<div th:replace="fragments/footer :: footer"></div>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Doctor – Appointments</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="auth-bg">
+<th:block th:include="fragments/navigation"/>
+
+<main class="container page">
+    <div class="card info-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Appointments (my patients)</h5>
+            <span class="small text-secondary" th:text="${#dates.format(#dates.createNow(),'yyyy-MM-dd')}">today</span>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                <tr>
+                    <th>Date/Time</th>
+                    <th>Patient</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${items}">
+                    <td th:text="${a.startAt}">2025-08-28T10:00</td>
+                    <td th:text="${a.patientName}">Patient Name</td>
+                    <td><span class="badge bg-secondary" th:text="${a.status}">SCHEDULED</span></td>
+                    <td class="text-end">
+                        <!-- SCHEDULED -> Mark as done -->
+                        <form class="d-inline"
+                              th:if="${a.status == T(com.example.medicalcenterproject.domain.enums.AppointmentStatus).SCHEDULED}"
+                              th:action="@{'/appointments/' + ${a.id} + '/done'}"
+                              method="post">
+                            <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button class="btn btn-sm btn-success" type="submit">Mark as done</button>
+                        </form>
+
+                        <!-- DONE -> Write prescription (otvara JEDAN template: /prescription) -->
+                        <a class="btn btn-sm btn-outline-primary"
+                           th:if="${a.status == T(com.example.medicalcenterproject.domain.enums.AppointmentStatus).DONE}"
+                           th:href="@{'/prescription/' + ${a.id}}">
+                            Write/View prescription
+                        </a>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(items)}">
+                    <td colspan="4" class="text-center text-muted py-5">No scheduled appointments for now.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-3 d-flex justify-content-between align-items-center">
+            <a class="link-secondary" th:href="@{/users/profile}">Back to profile</a>
+            <form th:action="@{/auth/logout}" method="post" class="mb-0">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
+

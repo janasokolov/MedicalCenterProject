@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account</title>
+  <link rel="stylesheet" href="/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+
+<body class="auth-bg">
+<!-- CENTRIRANJE: ovaj main koristi tvoju .auth-wrapper klasu -->
+<main class="auth-wrapper">
+  <div class="card auth-card">
+    <div class="card-body p-4 p-md-5">
+      <h2 class="auth-title text-center mb-4">CREATE ACCOUNT</h2>
+
+      <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+      <form th:action="@{/auth/register}" method="post" th:object="${userRegister}" novalidate>
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+        <div class="mb-3">
+          <input id="inputUsername" type="text" class="form-control" placeholder="Username"
+                 th:field="*{username}" minlength="4" maxlength="20" required
+                 th:classappend="${#fields.hasErrors('username')}? ' is-invalid'">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+        </div>
+
+        <div class="mb-3">
+          <input id="inputEmail" type="email" class="form-control" placeholder="Your email"
+                 th:field="*{email}" required
+                 th:classappend="${#fields.hasErrors('email')}? ' is-invalid'">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <input id="inputFirstName" type="text" class="form-control" placeholder="First name"
+                   th:field="*{firstName}" th:classappend="${#fields.hasErrors('firstName')}? ' is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+          </div>
+          <div class="col-md-6">
+            <input id="inputLastName" type="text" class="form-control" placeholder="Last name"
+                   th:field="*{lastName}" th:classappend="${#fields.hasErrors('lastName')}? ' is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+          </div>
+        </div>
+
+        <div class="mb-3 mt-3">
+          <input id="inputBirthday" type="date" class="form-control"
+                 th:field="*{birthday}" th:classappend="${#fields.hasErrors('birthday')}? ' is-invalid'">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('birthday')}" th:errors="*{birthday}"></div>
+        </div>
+
+        <div class="mb-3">
+          <input id="inputPassword" type="password" class="form-control" placeholder="Password"
+                 th:field="*{password}" minlength="6" maxlength="60" required
+                 th:classappend="${#fields.hasErrors('password')}? ' is-invalid'">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+        </div>
+
+        <div class="mb-4">
+          <input id="inputConfirmPassword" type="password" class="form-control" placeholder="Repeat password"
+                 th:field="*{confirmPassword}" minlength="6" maxlength="60" required
+                 th:classappend="${#fields.hasErrors('confirmPassword')}? ' is-invalid'">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+        </div>
+
+        <button class="btn btn-gradient w-100 py-2" type="submit">SIGN UP</button>
+      </form>
+
+      <p class="auth-sub text-center mt-3 mb-0">
+        Already have an account?
+        <a class="link-primary" th:href="@{/auth/login}">Login here</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- Footer neka bude VAN <main> da ne remeti centriranje -->
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

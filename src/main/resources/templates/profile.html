@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+  <meta charset="UTF-8"/>
+  <title>My Profile · Medical Center</title>
+</head>
+<body class="auth-bg">
+<header th:replace="fragments/navigation :: navigation"></header>
+
+<main class="container page">
+  <div class="row g-4">
+    <!-- LEFT: user info -->
+    <div class="col-lg-5">
+      <div class="card info-card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <h5 class="mb-0">Your information</h5>
+          <div>
+            <span class="chip" th:each="r : ${user.roles}" th:text="${r}">PATIENT</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="small text-secondary">Username</div>
+              <div class="fw-semibold" th:text="${user.username}">john.doe</div>
+            </div>
+            <div class="col-12">
+              <div class="small text-secondary">Name</div>
+              <div class="fw-semibold"
+                   th:text="${(user.firstName != null ? user.firstName : '') + ' ' + (user.lastName != null ? user.lastName : '')}">
+                John Doe
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="small text-secondary">Email</div>
+              <div class="fw-semibold" th:text="${user.email}">john@site.com</div>
+            </div>
+            <div class="col-12">
+              <div class="small text-secondary">Birthday</div>
+              <div class="fw-semibold" th:text="${user.birthday}">1998-01-15</div>
+            </div>
+          </div>
+
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <!-- Patient can book -->
+            <a class="btn btn-primary btn-sm" th:href="@{/appointments/new}"
+               th:if="${#lists.contains(user.roles, T(com.example.medicalcenterproject.domain.enums.Role).PATIENT)}">
+              Book appointment
+            </a>
+
+            <!-- Doctor sees schedule -->
+            <a class="btn btn-outline-secondary btn-sm" th:href="@{/appointments/doctor}"
+               th:if="${#lists.contains(user.roles, T(com.example.medicalcenterproject.domain.enums.Role).DOCTOR)}">
+              My schedule
+            </a>
+
+            <!-- Logout -->
+            <form th:action="@{/auth/logout}" method="post" class="d-inline">
+              <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: medical record + prescriptions -->
+    <div class="col-lg-7">
+      <!-- Medical record -->
+      <div class="card record-card mb-3">
+        <div class="card-header">
+          <h5 class="mb-0">Medical record</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="small text-secondary">Blood type</div>
+              <div class="fw-semibold" th:text="${record != null && record.bloodType != null ? record.bloodType : 'Unknown'}">Unknown</div>
+            </div>
+            <div class="col-md-8">
+              <div class="small text-secondary">Allergies</div>
+              <div class="fw-semibold" th:text="${record != null && record.allergies != null ? record.allergies : 'None'}">None</div>
+            </div>
+            <div class="col-12">
+              <div class="small text-secondary">History</div>
+              <p class="mb-0" th:text="${record != null && record.history != null ? record.history : '—'}">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prescriptions list (visible to patient) -->
+      <div class="card info-card"
+           th:if="${#lists.contains(user.roles, T(com.example.medicalcenterproject.domain.enums.Role).PATIENT)}">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <h5 class="mb-0">Prescriptions</h5>
+          <small class="text-muted">rxCount=[[${rxCount}]]</small>
+        </div>
+
+        <div class="card-body p-0">
+          <table class="table table-hover mb-0 align-middle">
+            <thead>
+            <tr>
+              <th>Date</th>
+              <th>Doctor</th>
+              <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${prescriptions}">
+              <td th:text="${p.issuedAt != null ? #temporals.format(p.issuedAt, 'yyyy-MM-dd') : '—'}">—</td>
+
+              <!-- doctor taken from appointment.doctor -->
+              <td th:text="${p.appointment != null and p.appointment.doctor != null
+                            ? ((p.appointment.doctor.firstName != null ? p.appointment.doctor.firstName : '') + ' ' +
+                               (p.appointment.doctor.lastName  != null ? p.appointment.doctor.lastName  : ''))
+                            : '—'}">—</td>
+
+              <td class="text-end">
+                <!-- IMPORTANT: path-var style, no string concat -->
+                <a class="btn btn-sm btn-outline-primary"
+                   th:href="@{/prescription/{id}(id=${p.appointment.id})}">
+                  View
+                </a>
+              </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(prescriptions)}">
+              <td colspan="3" class="text-center text-muted py-4">No prescriptions yet.</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-3">
+          <div class="d-flex gap-2">
+            <a class="btn btn-primary btn-sm"
+               th:href="@{/appointments/patient}"
+               th:if="${not #lists.contains(user.roles, T(com.example.medicalcenterproject.domain.enums.Role).DOCTOR)}">
+              My appointments
+            </a>
+            <a class="btn btn-outline-light btn-sm" th:href="@{/chat-assistant}">Ask assistant</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

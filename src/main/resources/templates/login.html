@@ -1,0 +1,151 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8"/>-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>-->
+<!--  <title>Medical Center – Login</title>-->
+<!--  <link rel="stylesheet" href="/css/bootstrap.min.css"/>-->
+<!--  <link rel="stylesheet" href="/css/styles.css">-->
+<!--</head>-->
+
+<!--<body class="auth-bg">-->
+<!--&lt;!&ndash; centrirana kartica &ndash;&gt;-->
+<!--<main class="auth-wrapper">-->
+<!--  <div class="card auth-card">-->
+<!--    <div class="card-body p-4 p-md-5">-->
+
+<!--      <h2 class="auth-title text-center mb-4">LOGIN</h2>-->
+
+<!--      &lt;!&ndash; global error &ndash;&gt;-->
+<!--      <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>-->
+
+<!--      <form th:action="@{/auth/login}" method="post" th:object="${userLogin}" novalidate>-->
+<!--        &lt;!&ndash; CSRF token (ako je Security uključen) &ndash;&gt;-->
+<!--        <input type="hidden"-->
+<!--               th:if="${_csrf != null}"-->
+<!--               th:name="${_csrf.parameterName}"-->
+<!--               th:value="${_csrf.token}"/>-->
+
+<!--        &lt;!&ndash; Username &ndash;&gt;-->
+<!--        <div class="mb-3">-->
+<!--          <input id="inputUsername" type="text" class="form-control"-->
+<!--                 placeholder="Username"-->
+<!--                 th:field="*{username}" minlength="4" maxlength="20" required-->
+<!--                 th:classappend="${#fields.hasErrors('username')}? ' is-invalid'">-->
+<!--          <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Password &ndash;&gt;-->
+<!--        <div class="mb-4">-->
+<!--          <input id="inputPassword" type="password" class="form-control"-->
+<!--                 placeholder="Password"-->
+<!--                 th:field="*{password}" minlength="6" maxlength="60" required-->
+<!--                 th:classappend="${#fields.hasErrors('password')}? ' is-invalid'">-->
+<!--          <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>-->
+<!--        </div>-->
+
+<!--        <button class="btn btn-gradient w-100 py-2" type="submit">LOGIN</button>-->
+<!--      </form>-->
+
+<!--      <p class="auth-sub text-center mt-3 mb-0">-->
+<!--        Don't have an account?-->
+<!--        <a class="link-primary" th:href="@{/auth/register}">Create one</a>-->
+<!--      </p>-->
+
+<!--    </div>-->
+<!--  </div>-->
+<!--</main>-->
+
+<!--&lt;!&ndash; footer van main-a da centriranje ostane savršeno &ndash;&gt;-->
+<!--<div th:replace="fragments/footer :: footer"></div>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Center – Login</title>
+  <link rel="stylesheet" href="/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+</head>
+
+<body class="auth-bg">
+<!-- centrirana kartica -->
+<main class="auth-wrapper">
+  <div class="card auth-card">
+    <div class="card-body p-4 p-md-5">
+
+      <h2 class="auth-title text-center mb-4">LOGIN</h2>
+
+      <!-- global error -->
+      <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+      <form th:action="@{/auth/login}" method="post" th:object="${userLogin}" novalidate>
+        <!-- CSRF token (ako je Security uključen) -->
+        <input type="hidden"
+               th:if="${_csrf != null}"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}"/>
+
+        <!-- Username -->
+        <div class="mb-3">
+          <input id="inputUsername" type="text" class="form-control"
+                 placeholder="Username"
+                 th:field="*{username}" minlength="4" maxlength="20" required
+                 th:classappend="${#fields.hasErrors('username')}? ' is-invalid'">
+          <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+        </div>
+
+        <!-- Password + show/hide -->
+        <div class="mb-4 input-group">
+          <input id="loginPass" type="password" class="form-control"
+                 placeholder="Password"
+                 th:field="*{password}" minlength="6" maxlength="60" required
+                 th:classappend="${#fields.hasErrors('password')}? ' is-invalid'">
+          <button class="btn btn-outline-secondary" type="button"
+                  onclick="togglePass('loginPass', this)" aria-label="Show password">
+            <i class="far fa-eye"></i>
+          </button>
+          <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+        </div>
+
+        <button class="btn btn-gradient w-100 py-2" type="submit">LOGIN</button>
+      </form>
+
+      <p class="auth-sub text-center mt-3 mb-0">
+        Don't have an account?
+        <a class="link-primary" th:href="@{/auth/register}">Create one</a>
+      </p>
+
+      <p class="text-center mt-3 mb-0">
+        <a class="link-secondary" th:href="@{/auth/forgot-password}">Forgot password?</a>
+      </p>
+
+
+    </div>
+  </div>
+</main>
+
+<!-- footer van main-a da centriranje ostane savršeno -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<script>
+  function togglePass(id, btn) {
+    const el = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (el.type === 'password') {
+      el.type = 'text';
+      btn.setAttribute('aria-label', 'Hide password');
+      if (icon) { icon.classList.remove('fa-eye'); icon.classList.add('fa-eye-slash'); }
+    } else {
+      el.type = 'password';
+      btn.setAttribute('aria-label', 'Show password');
+      if (icon) { icon.classList.remove('fa-eye-slash'); icon.classList.add('fa-eye'); }
+    }
+  }
+</script>
+</body>
+</html>

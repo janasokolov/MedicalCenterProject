@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<title>Medical Center</title>
+
+<th:block th:include="fragments/head"/>
+
+<body>
+<th:block th:include="fragments/navigation"/>
+
+<section class="home-hero">
+  <div class="hero-inner">
+    <div class="glass p-4 p-md-5 text-center">
+      <h1 class="fw-bold mb-2">Welcome to Healthcare Medical Center</h1>
+      <p class="lead text-muted-2 mb-4">
+        Book appointments, view your medical record and get quick help from our assistant.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="/auth/register" class="btn btn-gradient px-4">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card feature-card h-100">
+        <img src="/images/doctors.jpg" class="card-img-top" alt="Doctors">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-bold">Doctors</h5>
+          <p class="card-text text-muted-2">Browse our team of specialists and choose a preferred doctor.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card feature-card h-100">
+        <img src="/images/patients.jpg" class="card-img-top" alt="Patients">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-bold">Patients</h5>
+          <p class="card-text text-muted-2">Create an account and securely access your medical record.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card feature-card h-100">
+        <img src="/images/chatbot.jpg" class="card-img-top" alt="Chatbot">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-bold">Chat Assistant</h5>
+          <p class="card-text text-muted-2">Ask about services, hours and booking flow (no diagnosis).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

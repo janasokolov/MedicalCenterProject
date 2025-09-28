@@ -1,0 +1,75 @@
+spring:
+  datasource:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://localhost:3306/medical-center?allowPublicKeyRetrieval=true&useSSL=false&createDatabaseIfNotExist=true&serverTimezone=UTC"
+    username: root
+    password: 12345
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 5MB
+  mvc:
+    hidden-method:
+      filter:
+        enabled: true
+  sql:
+    init:
+      mode: never
+      #should be always on first strat
+  jpa:
+    # Choose either MySQL 8 or MySQL 5 below
+    # For MySQL 8
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    #For MySQL 5
+    #database-platform: org.hibernate.dialect.MySQL5InnoDBDialect
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+#  mail:
+#    host: sandbox.smtp.mailtrap.io
+#    port: 587
+#    username: ${MAILTRAP_USER}
+#    password: ${MAILTRAP_PASS}
+#    properties:
+#      mail.smtp.auth: true
+#      mail.smtp.starttls.enable: true
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: "4d4e798d96a997"   # iz Mailtrap SMTP Settings
+    password: "736826d7d5423e"   # iz Mailtrap SMTP Settings
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.debug: true
+
+  app:
+    base-url: http://localhost:8080        # za generisanje linka u mejlu
+    mail:
+      from: noreply@medical-center.test
+
+  #Cloudinary Properties
+  #cloudinary:
+  #api-key:
+  #api-secret:
+  #cloud-name:
+
+openai:
+  api:
+    key: ${OPENAI_API_KEY}
+clinic:
+  hours:
+    general: "Mon–Sun 10:00–18:00"
+
+  doctors:
+    internal:
+      - "Dr. Alex Carter - Internal Medicine Specialist"
+    dermatology:
+      - "Dr. Mira Novak — Dermatologist Specialist"
+    pediatry:
+      - "Dr. Leo Petrov — Pediatric Specialist"
+

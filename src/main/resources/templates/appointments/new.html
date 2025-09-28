@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Book appointment</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="auth-bg">
+<main class="auth-wrapper">
+    <div class="card auth-card">
+        <div class="card-body p-4 p-md-5">
+            <h3 class="mb-3">Book an appointment</h3>
+
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <!-- 'form' dolazi iz @ModelAttribute("form") u kontroleru -->
+            <form th:action="@{/appointments}" method="post" th:object="${form}" novalidate>
+                <input type="hidden" th:if="${_csrf != null}"
+                       th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <!-- Doctor -->
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Doctor</label>
+
+                    <div class="position-relative" th:if="${selfDoctor == null}">
+                        <i class="fas fa-user-md field-icon"></i>
+                        <select class="form-select with-icon"
+                                th:field="*{doctorId}" required
+                                th:classappend="${#fields.hasErrors('doctorId')} ? ' is-invalid' : ''">
+                            <option value="" disabled th:selected="${form.doctorId == null}">Choose doctor</option>
+                            <option th:each="d : ${doctors}"
+                                    th:value="${d.id}"
+                                    th:text="${#strings.isEmpty(d.firstName) ? d.username : d.firstName + ' ' + d.lastName}">
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('doctorId')}" th:errors="*{doctorId}"></div>
+                    </div>
+
+                    <div class="position-relative" th:if="${selfDoctor != null}">
+                        <i class="fas fa-user-md field-icon"></i>
+                        <input type="hidden" th:field="*{doctorId}">
+                        <input class="form-control with-icon" th:value="${selfDoctor.firstName + ' ' + selfDoctor.lastName}" disabled>
+                    </div>
+                </div>
+
+                <!-- Date + Time -->
+                <div class="row g-3">
+                    <!-- Date -->
+                    <div class="col-12 col-md-6">
+                        <label for="dateInput" class="form-label fw-semibold">Date</label>
+                        <div class="position-relative">
+                            <i class="far fa-calendar-alt field-icon"></i>
+                            <input id="dateInput" type="date" class="form-control with-icon"
+                                   th:field="*{date}" required
+                                   th:classappend="${#fields.hasErrors('date')} ? ' is-invalid' : ''">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></div>
+                        </div>
+                    </div>
+
+                    <!-- Time (samo puni sati 09–16) -->
+                    <div class="col-12 col-md-6">
+                        <label for="timeSelect" class="form-label fw-semibold">Time</label>
+                        <div class="position-relative">
+                            <i class="far fa-clock field-icon"></i>
+                            <select id="timeSelect" class="form-select with-icon"
+                                    th:field="*{time}" required
+                                    th:classappend="${#fields.hasErrors('time')} ? ' is-invalid' : ''">
+                                <option value="" disabled th:selected="${form.time == null}">Choose time</option>
+                                <option th:each="h : ${#numbers.sequence(9,16)}"
+                                        th:value="${T(java.time.LocalTime).of(h,0)}"
+                                        th:text="${(h < 10 ? '0' + h : h) + ':00'}"></option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('time')}" th:errors="*{time}"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-gradient w-100 mt-3" type="submit">Book</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a class="link-secondary me-2" th:href="@{/users/profile}">Back to profile</a>
+                <a class="link-primary" th:href="@{/appointments/patient}">My appointments</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<script>
+    // min današnji datum
+    (function(){
+        const el = document.querySelector('input[type="date"]');
+        if(!el) return;
+        const t = new Date(), y=t.getFullYear(), m=String(t.getMonth()+1).padStart(2,'0'), d=String(t.getDate()).padStart(2,'0');
+        el.min = `${y}-${m}-${d}`;
+    })();
+</script>
+</body>
+</html>

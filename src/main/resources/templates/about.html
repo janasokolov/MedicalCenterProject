@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>About · Medical Center</title>
+  <th:block th:include="fragments/head"></th:block>
+  <style>
+    /* mini stilovi specifični za slider (slobodno prebaci u styles.css) */
+    .doc-card{background:rgba(255,255,255,.96);border-radius:16px}
+    .doc-photo{max-height:260px;object-fit:cover}
+    #dots button{width:8px;height:8px;border-radius:50%;border:0;opacity:.35;background:#000}
+    #dots button.active{opacity:.9}
+  </style>
+</head>
+<body class="auth-bg">
+<th:block th:include="fragments/navigation"></th:block>
+
+<main class="container page">
+  <!-- Hero -->
+  <section class="text-center mb-4">
+    <h1 class="fw-bold mb-2">About Healthcare Medical Center</h1>
+    <p class="text-muted-2 mb-0">We combine modern medicine with a patient-first approach.</p>
+  </section>
+
+  <!-- Our mission -->
+  <section class="row align-items-center g-4 mb-5">
+    <div class="col-md-6">
+      <div class="glass p-4">
+        <h3 class="fw-semibold">Our mission</h3>
+        <p class="mb-2">
+          We provide accessible, high-quality healthcare and help patients manage their
+          appointments, medical records and treatment plans. Our team of doctors covers
+          internal medicine, dermatology, pediatrics and more.
+        </p>
+        <ul class="list-unstyled mb-0 text-muted-2">
+          <li>• Same-day appointments where available</li>
+          <li>• Clear care plans &amp; follow-ups</li>
+          <li>• Secure patient portal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="ratio ratio-16x9 rounded shadow-sm bg-white d-flex align-items-center justify-content-center">
+        <img src="/images/hospital1.jpg" alt="Clinic" class="img-fluid rounded">
+      </div>
+    </div>
+  </section>
+
+  <!-- Our doctors (slider) -->
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="fw-semibold mb-0">Our doctors</h3>
+      <div class="d-flex gap-2">
+        <button id="prevBtn" type="button" class="btn btn-light btn-sm rounded-circle shadow-sm" aria-label="Previous">‹</button>
+        <button id="nextBtn" type="button" class="btn btn-light btn-sm rounded-circle shadow-sm" aria-label="Next">›</button>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm doc-card">
+      <div class="row g-0 align-items-center">
+        <div class="col-md-4 p-3 text-center">
+          <img id="docPhoto" class="rounded-3 img-fluid doc-photo" src="/images/doctors.jpg" alt="Doctor">
+        </div>
+        <div class="col-md-8 p-4">
+          <span id="docSpecialty" class="badge bg-primary-subtle text-primary-emphasis mb-2">Specialty</span>
+          <h4 id="docName" class="mb-1">Doctor Name</h4>
+          <p id="docBio" class="text-muted mb-2">Short bio…</p>
+          <div class="small text-secondary"><span id="docYears">0</span>+ years experience</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dots" class="d-flex justify-content-center gap-2 mt-3"></div>
+  </section>
+
+  <!-- Contact + map (Sofia) -->
+  <section class="row g-4 mb-5">
+    <div class="col-md-5">
+      <div class="glass p-4">
+        <h4 class="mb-3">Contact</h4>
+        <div class="mb-2">
+          <div class="small text-secondary">Phone</div>
+          <div class="fw-semibold">
+            <a href="tel:+35920000000" class="link-underline-opacity-0">+359 2 000 0000</a>
+          </div>
+        </div>
+        <div class="mb-2">
+          <div class="small text-secondary">Email</div>
+          <div class="fw-semibold">
+            <a href="mailto:info@medical-center.bg" class="link-underline-opacity-0">info@medical-center.bg</a>
+          </div>
+        </div>
+        <div class="mb-2">
+          <div class="small text-secondary">Address</div>
+          <div class="fw-semibold">Sofia, Bulgaria</div>
+        </div>
+        <div>
+          <div class="small text-secondary">Working hours</div>
+          <div class="fw-semibold">Mon–Fri 08:00–18:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="glass p-2">
+        <iframe
+                class="map-embed"
+                style="width:100%;height:360px;border:0;border-radius:12px"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Sofia%20Bulgaria&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const doctors = [
+      {
+        name: "Dr. Alex Carter",
+        specialty: "Internal Medicine",
+        years: 5,
+        photo: "/images/doctor-internal.jpg",
+        bio: "Focus on preventive care and chronic disease management."
+      },
+      {
+        name: "Dr. Mira Novak",
+        specialty: "Dermatology",
+        years: 3,
+        photo: "/images/doctor-derma.jpeg",
+        bio: "Treats acne, eczema and performs dermatoscopy screenings."
+      },
+      {
+        name: "Dr. Leo Petrov",
+        specialty: "Pediatrics",
+        years: 15,
+        photo: "/images/doctor-peds.jpeg",
+        bio: "Child health, vaccinations and growth monitoring."
+      }
+    ];
+
+    let i = 0;
+    const photo = document.getElementById('docPhoto');
+    const nameEl = document.getElementById('docName');
+    const spec = document.getElementById('docSpecialty');
+    const bio = document.getElementById('docBio');
+    const yrs = document.getElementById('docYears');
+    const dots = document.getElementById('dots');
+
+    function render(idx){
+      const d = doctors[idx];
+      photo.src = d.photo; photo.alt = d.name;
+      nameEl.textContent = d.name;
+      spec.textContent = d.specialty;
+      bio.textContent = d.bio;
+      yrs.textContent = d.years;
+
+      dots.querySelectorAll('button').forEach((b, j)=>{
+        b.classList.toggle('active', j === idx);
+      });
+    }
+
+    // dots
+    doctors.forEach((_, j)=>{
+      const b = document.createElement('button');
+      b.addEventListener('click', ()=>{ i=j; render(i); });
+      dots.appendChild(b);
+    });
+
+    document.getElementById('prevBtn').onclick = ()=>{
+      i = (i - 1 + doctors.length) % doctors.length; render(i);
+    };
+    document.getElementById('nextBtn').onclick = ()=>{
+      i = (i + 1) % doctors.length; render(i);
+    };
+
+    render(0);
+  });
+</script>
+</body>
+</html>
